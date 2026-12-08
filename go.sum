@@ -1,7 +1,7 @@
 filippo.io/edwards25519 v1.2.0 h1:crnVqOiS4jqYleHd9vaKZ+HKtHfllngJIiOpNpoJsjo=
 filippo.io/edwards25519 v1.2.0/go.mod h1:xzAOLCNug/yB62zG1bQ8uziwrIqIuxhctzJT18Q77mc=
-github.com/MixinNetwork/bot-api-go-client/v3 v3.27.0 h1:jnYszCo7cIML3ohFdx02ka570FDTwyDz+RzfCbusiGQ=
-github.com/MixinNetwork/bot-api-go-client/v3 v3.27.0/go.mod h1:DMAPBWEBKVlDsbetLCMIYXHRjUvB8WNNcrXOLnW81rA=
+github.com/MixinNetwork/bot-api-go-client/v4 v4.1.0 h1:XQDFDkBPW3BUsMcYd+lzJa60O5CEAI/N+Mr2wOWUTWc=
+github.com/MixinNetwork/bot-api-go-client/v4 v4.1.0/go.mod h1:0/MAIm4KtyRmxJ5zXtuMnd45BdoLTpctjRpN3wvH4ZQ=
 github.com/MixinNetwork/go-number v0.2.0 h1:1TJtC3LuKeBqrlVQ5KymNy1gc6O9i1UgY0/8wH20p/M=
 github.com/MixinNetwork/go-number v0.2.0/go.mod h1:xn7WHrhI1Ra8irldx2YQVmL8SerzJZNHX92AWyI3Ars=
 github.com/MixinNetwork/mixin v0.19.11 h1:qOhfTAjBwZao4ViTtwZvSFzYu78RqmJONGoNVzV26nA=

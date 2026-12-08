@@ -3,8 +3,6 @@ package models
 import (
 	"bytes"
 	"context"
-	"crypto/ed25519"
-	"crypto/rand"
 	"crypto/sha256"
 	"database/sql"
 	"encoding/base64"
@@ -15,7 +13,7 @@ import (
 	"strings"
 	"time"
 
-	bot "github.com/MixinNetwork/bot-api-go-client/v3"
+	bot "github.com/MixinNetwork/bot-api-go-client/v4"
 	"github.com/MixinNetwork/supergroup.mixin.one/config"
 	"github.com/MixinNetwork/supergroup.mixin.one/durable"
 	"github.com/MixinNetwork/supergroup.mixin.one/externals"
@@ -71,17 +69,11 @@ func userFromRow(row durable.Row) (*User, error) {
 }
 
 func AuthenticateUserByOAuth(ctx context.Context, authorizationCode string) (*User, error) {
-	pub, priv, err := ed25519.GenerateKey(rand.Reader)
+	me, ou, err := externals.UserMeFromCode(ctx, authorizationCode)
 	if err != nil {
 		return nil, err
 	}
-	public := base64.RawURLEncoding.EncodeToString(pub)
-	private := base64.RawURLEncoding.EncodeToString(priv)
-	me, authorizationID, scope, err := externals.UserMeFromCode(ctx, authorizationCode, private, public)
-	if err != nil {
-		return nil, err
-	}
-	return createUser(ctx, public, private, authorizationID, scope, me.UserId, me.IdentityNumber, me.FullName, me.AvatarURL)
+	return createUser(ctx, "", ou.PrivateKey, ou.AuthorizationID, ou.Scope, me.UserId, me.IdentityNumber, me.FullName, me.AvatarURL)
 }
 
 func createUser(ctx context.Context, public, private, authorizationID, scope, userId, identityNumber, fullName, avatarURL string) (*User, error) {

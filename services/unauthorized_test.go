@@ -8,7 +8,7 @@ import (
 	"testing"
 	"time"
 
-	bot "github.com/MixinNetwork/bot-api-go-client/v3"
+	bot "github.com/MixinNetwork/bot-api-go-client/v4"
 	"github.com/MixinNetwork/supergroup.mixin.one/config"
 	"github.com/MixinNetwork/supergroup.mixin.one/session"
 )
@@ -22,7 +22,7 @@ func TestRequestUnauthorized(t *testing.T) {
 	config.AppConfig = &config.Config{}
 	config.AppConfig.Service.APIRoot = []string{server.URL}
 	t.Cleanup(func() { config.AppConfig = old })
-	_, err := request(context.Background(), t.Name(), http.MethodGet, "/", nil, "")
+	_, err := request(context.Background(), t.Name(), http.MethodGet, "/", nil, "", "")
 	if !session.IsUnauthorized(err) {
 		t.Fatalf("expected unauthorized error, got %v", err)
 	}

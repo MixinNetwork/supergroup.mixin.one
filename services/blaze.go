@@ -5,17 +5,19 @@ import (
 	"net/url"
 	"time"
 
-	bot "github.com/MixinNetwork/bot-api-go-client/v3"
+	bot "github.com/MixinNetwork/bot-api-go-client/v4"
 	"github.com/MixinNetwork/supergroup.mixin.one/config"
 	"github.com/gorilla/websocket"
 )
 
 func ConnectMixinBlaze(clientId, sessionId, sessionKey string) (*websocket.Conn, error) {
-	token, err := bot.SignAuthenticationToken("GET", "/", "", bot.NewSafeUser(clientId, sessionId, config.SDKPrivateKey(sessionKey)))
+	requestID := bot.UuidNewV4().String()
+	token, err := bot.SignAuthenticationTokenWithoutBody("GET", "/", requestID, bot.NewSafeUser(clientId, sessionId, config.SDKPrivateKey(sessionKey)))
 	if err != nil {
 		return nil, err
 	}
 	header := make(http.Header)
+	header.Set("X-Request-Id", requestID)
 	header.Add("Authorization", "Bearer "+token)
 	header.Set("User-Agent", config.UserAgent())
 	cfg := config.AppConfig

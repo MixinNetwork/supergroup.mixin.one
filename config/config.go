@@ -21,7 +21,7 @@ func UserAgent() string {
 	return "mixin-zh-group/" + buildCommit
 }
 
-// SDKPrivateKey converts supported Ed25519 key encodings to the hex seed used by SDK v3.
+// SDKPrivateKey converts supported Ed25519 key encodings to the hex seed used by SDK v4.
 func SDKPrivateKey(key string) string {
 	if normalized, err := normalizePrivateKey(key); err == nil {
 		return normalized

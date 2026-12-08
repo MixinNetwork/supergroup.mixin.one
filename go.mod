@@ -3,7 +3,7 @@ module github.com/MixinNetwork/supergroup.mixin.one
 go 1.27.4
 
 require (
-	github.com/MixinNetwork/bot-api-go-client/v3 v3.27.0
+	github.com/MixinNetwork/bot-api-go-client/v4 v4.1.0
 	github.com/MixinNetwork/go-number v0.2.0
 	github.com/bugsnag/bugsnag-go v2.6.4+incompatible
 	github.com/dgrijalva/jwt-go v3.2.0+incompatible
@@ -26,6 +26,7 @@ require (
 require (
 	filippo.io/edwards25519 v1.2.0 // indirect
 	github.com/MixinNetwork/mixin v0.19.11 // indirect
+	github.com/coder/websocket v1.8.15 // indirect
 	github.com/felixge/httpsnoop v1.1.0 // indirect
 	github.com/fsnotify/fsnotify v1.10.1 // indirect
 	github.com/google/uuid v1.6.0 // indirect

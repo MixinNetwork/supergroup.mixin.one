@@ -10,7 +10,7 @@ import (
 	"strings"
 	"time"
 
-	bot "github.com/MixinNetwork/bot-api-go-client/v3"
+	bot "github.com/MixinNetwork/bot-api-go-client/v4"
 	"github.com/MixinNetwork/supergroup.mixin.one/config"
 	"github.com/MixinNetwork/supergroup.mixin.one/models"
 	"github.com/MixinNetwork/supergroup.mixin.one/session"
@@ -181,11 +181,12 @@ func sendDistributedMessges(ctx context.Context, key string, messages []*models.
 		return nil, err
 	}
 	mixin := config.AppConfig.Mixin
-	accessToken, err := bot.SignAuthenticationToken("POST", "/encrypted_messages", string(msgs), bot.NewSafeUser(mixin.ClientId, mixin.SessionId, config.SDKPrivateKey(mixin.SessionKey)))
+	requestID := bot.UuidNewV4().String()
+	accessToken, err := bot.SignAuthenticationTokenWithRequestID("POST", "/encrypted_messages", string(msgs), requestID, bot.NewSafeUser(mixin.ClientId, mixin.SessionId, config.SDKPrivateKey(mixin.SessionKey)))
 	if err != nil {
 		return nil, err
 	}
-	data, err := request(ctx, key, "POST", "/encrypted_messages", msgs, accessToken)
+	data, err := request(ctx, key, "POST", "/encrypted_messages", msgs, accessToken, requestID)
 	if err != nil {
 		return nil, err
 	}
@@ -205,7 +206,7 @@ func sendDistributedMessges(ctx context.Context, key string, messages []*models.
 
 var httpPool map[string]*http.Client = make(map[string]*http.Client, 0)
 
-func request(ctx context.Context, key, method, path string, body []byte, accessToken string) ([]byte, error) {
+func request(ctx context.Context, key, method, path string, body []byte, accessToken, requestID string) ([]byte, error) {
 	if httpPool[key] == nil {
 		httpPool[key] = &http.Client{Timeout: 6 * time.Second}
 	}
@@ -217,6 +218,9 @@ func request(ctx context.Context, key, method, path string, body []byte, accessT
 	}
 	req.Header.Set("Content-Type", "application/json")
 	req.Header.Set("User-Agent", config.UserAgent())
+	if requestID != "" {
+		req.Header.Set("X-Request-Id", requestID)
+	}
 	req.Header.Set("Authorization", "Bearer "+accessToken)
 	resp, err := httpPool[key].Do(req)
 	if err != nil {

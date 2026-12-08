@@ -7,7 +7,7 @@ import (
 	"os"
 	"testing"
 
-	bot "github.com/MixinNetwork/bot-api-go-client/v3"
+	bot "github.com/MixinNetwork/bot-api-go-client/v4"
 	"github.com/MixinNetwork/supergroup.mixin.one/config"
 )
 
@@ -29,7 +29,7 @@ func TestSDKUserAgent(t *testing.T) {
 	bot.SetBaseUri(server.URL)
 	t.Cleanup(func() { bot.SetBaseUri(bot.DefaultApiHost) })
 	configureUserAgent()
-	if _, err := bot.Request(context.Background(), http.MethodGet, "/", nil, ""); err != nil {
+	if _, err := bot.RequestWithUser(context.Background(), http.MethodGet, "/", nil, nil); err != nil {
 		t.Fatal(err)
 	}
 }
