@@ -8,7 +8,7 @@
     "lint": "vue-cli-service lint"
   },
   "dependencies": {
-    "axios": "^1.20.0",
+    "axios": "^1.22.0",
     "core-js": "^3.51.0",
     "dayjs": "^1.11.23",
     "uuid": "^14.0.3",
